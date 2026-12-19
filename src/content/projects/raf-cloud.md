@@ -24,5 +24,3 @@ Added a scheduler for start, stop and restart requests. If a machine cannot perf
 Implemented JWT authentication and permission checks using Spring AOP and reflection. The dashboard exposes actions based on the user’s permissions, and the API checks each request independently.
 
 Added filters for name, status and creation date. Deactivating a machine preserves its record and prevents further operations.
-
-[Architecture](/projects/raf-cloud/architecture/) · [Changelog](/projects/raf-cloud/changelog/) · [Privacy](/projects/raf-cloud/privacy/)

@@ -17,5 +17,3 @@ Omogućio sam zakazivanje pokretanja, gašenja i restartovanja. Ako mašina u za
 Za autentifikaciju sam koristio JWT, a za proveru dozvola Spring AOP i refleksiju. Interfejs prikazuje dostupne akcije prema dozvolama korisnika. Server proverava svaki zahtev i kada stigne direktno do API-ja.
 
 Dodao sam pretragu po nazivu, statusu i datumu kreiranja. Deaktivacijom mašine zadržava se zapis u bazi i sprečava dalje izvršavanje operacija.
-
-[Arhitektura](/sr/projects/raf-cloud/architecture/) · [Dnevnik izmena](/sr/projects/raf-cloud/changelog/) · [Privatnost](/sr/projects/raf-cloud/privacy/)
