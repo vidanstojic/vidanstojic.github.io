@@ -1,6 +1,6 @@
 ---
 title: Parallel image processing
-summary: A Python system that applies filters to large batches of images in parallel and keeps a registry of every image and task.
+summary: "Built a Python batch processor with a teammate to apply image filters across multiple processes and trace each output to its source."
 layer: data
 stack: [Python, multiprocessing, JSON]
 team: Team of 2
@@ -13,16 +13,10 @@ gallery:
     caption: "Commands run in threads, filters run in a process pool, and every result lands in the registry."
 ---
 
-## Problem and goal
+## Parallel filters
 
-Apply filters to large batches of images quickly, and always know which processed image came from which original and which task.
+Distributed batches across worker processes. We converted RGB values to grayscale using weighted luminance, applied a convolution kernel for Gaussian blur and adjusted brightness.
 
-## Architecture and technical decisions
+## Tracking results
 
-- **Parallel execution** of grayscale with weighted luminance, Gaussian blur with a convolution kernel, and brightness adjustment.
-- **A JSON registry** of original and processed images, linked to the task that produced them.
-
-## Challenges and how they were solved
-
-- **Tracking concurrent work.** Tasks move through pending, in progress and completed, with processing time and file sizes recorded before and after.
-- **Image lifecycle.** Images carry flags for scheduled removal, and their metadata is kept in the registry.
+Linked each output to its input and the task that produced it. The JSON registry records status changes, execution time, file sizes and pending removals so we can trace an image through several processing runs.

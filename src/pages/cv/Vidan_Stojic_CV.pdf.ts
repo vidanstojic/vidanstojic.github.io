@@ -14,8 +14,7 @@ export const GET: APIRoute = async () => {
     {
       regular: asset('fonts/DejaVuSans.ttf'),
       bold: asset('fonts/DejaVuSans-Bold.ttf'),
-      light: asset('fonts/DejaVuSans-ExtraLight.ttf'),
-      photo: asset('photo.jpg'),
+      photo: asset('vidan.png'),
     },
   );
   return new Response(new Uint8Array(pdf), { headers: { 'Content-Type': 'application/pdf' } });

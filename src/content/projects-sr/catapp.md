@@ -1,22 +1,15 @@
 ---
-summary: Android aplikacija za pregled rasa mačaka, sa pretragom, detaljima rase i galerijom fotografija, zasnovana na MVI arhitekturi.
+summary: "Razvio sam Android katalog za pretragu rasa mačaka i pregled sačuvanih podataka bez internet veze."
 context: Predmet Razvoj mobilnih aplikacija, RAF
 gallery:
   - alt: "Tok podataka u CatApp-u od Compose ekrana, preko ViewModel-a i repozitorijuma, do Room baze, TheCatAPI servisa i DataStore-a"
     caption: "Jednosmerni tok podataka. Interfejs čita samo iz Room baze, a mreža je popunjava jednom, pri prvom pokretanju."
 ---
 
-## Problem i cilj
+## Rad bez interneta
 
-Moderna Android aplikacija po aktuelnim standardima: katalog rasa mačaka sa pretragom, detaljima i fotografijama, uz lokalni korisnički profil koji se pravi pri prvom pokretanju.
+Podatke sa servisa TheCatAPI sačuvao sam u bazi Room. Compose ekrani prate promene u bazi preko ViewModel-a, pa korisnik može ponovo da otvori opis rase i bez veze sa internetom.
 
-## Arhitektura i tehničke odluke
+## Pretraga i korisnički profil
 
-- **Model-View-Intent** za predvidljivo stanje sa jednosmernim tokom.
-- **Room** za keširane podatke o rasama i **DataStore** za lokalni korisnički profil.
-- **Hilt** za dependency injection i **Coroutines** za rad u pozadini.
-
-## Izazovi i kako su rešeni
-
-- **Mnogo slika.** Liste rasa prikazuju pregled, a svaka rasa ima sopstvenu galeriju fotografija sa posebnim prikazom preko celog ekrana.
-- **Uvodni korak bez backenda.** Nalog se pravi lokalno pri prvom pokretanju i kasnije se može izmeniti na ekranu profila.
+Dodao sam pretragu, minijature fotografija i galeriju preko celog ekrana. Za lokalni profil koristio sam DataStore, a za rad u pozadini Kotlin korutine.

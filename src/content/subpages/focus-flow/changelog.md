@@ -1,7 +1,7 @@
 ---
 title: Bugs found and fixed
 tab: Changelog
-summary: The bugs that shaped the current design, what caused each one and how it was fixed.
+summary: Traced errors in session duration and video detection to their causes and tested the fixes.
 order: 2
 ---
 

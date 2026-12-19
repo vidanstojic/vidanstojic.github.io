@@ -1,6 +1,6 @@
 ---
 title: Interplanetary relocation database
-summary: A Java desktop application over a SQL database for planning moves to habitable planets — habitability filters, housing and transport bookings.
+summary: "Designed a MySQL database and Java desktop client for a fictional service that matches residents with housing and transport on other planets."
 layer: data
 stack: [Java, JDBC, MySQL]
 context: Databases course, RAF
@@ -12,16 +12,10 @@ gallery:
     caption: "The schema. Planets and registered users are the two hubs everything else points to."
 ---
 
-## Problem and goal
+## Finding a destination
 
-A relational database and a desktop GUI for a fictional service that relocates people from Earth to habitable planets and moons.
+Wrote parameterized SQL queries to filter planets and moons by temperature, gravity, atmosphere and safety record. The Java client binds the user’s choices through JDBC prepared statements.
 
-## Architecture and technical decisions
+## Booking and purchase history
 
-- Raw SQL through JDBC `PreparedStatement`s, without an ORM.
-- A GUI with forms for data entry, filtering and transactions.
-
-## Challenges and how they were solved
-
-- **Deciding where people can live.** Queries filter planets and moons by orbital distance, rotation, temperature, atmosphere, gravity and safety record.
-- **Commerce on top of the data.** Users buy residential space and book departures from Earth, and a dashboard tracks their transactions.
+Linked registered users to housing purchases and departure tickets. The dashboard brings both types of transaction together so residents can review their travel and housing arrangements.

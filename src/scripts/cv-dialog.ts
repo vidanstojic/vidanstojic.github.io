@@ -7,7 +7,7 @@
 let picked: string[] = [];
 let layer = '';
 const tags = new Set<string>();
-let assets: Promise<Record<'regular' | 'bold' | 'light' | 'photo', ArrayBuffer>> | undefined;
+let assets: Promise<Record<'regular' | 'bold' | 'photo', ArrayBuffer>> | undefined;
 
 const $ = <T extends Element>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
@@ -103,9 +103,8 @@ function loadAssets() {
   assets ??= Promise.all([
     get('/cv/fonts/DejaVuSans.ttf'),
     get('/cv/fonts/DejaVuSans-Bold.ttf'),
-    get('/cv/fonts/DejaVuSans-ExtraLight.ttf'),
-    get('/cv/photo.jpg'),
-  ]).then(([regular, bold, light, photo]) => ({ regular, bold, light, photo }));
+    get('/cv/vidan.png'),
+  ]).then(([regular, bold, photo]) => ({ regular, bold, photo }));
   assets.catch(() => (assets = undefined));
   return assets;
 }

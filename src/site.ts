@@ -3,16 +3,16 @@
  */
 export const SITE = {
   name: 'Vidan Stojić',
-  role: 'Software engineer',
-  title: 'Vidan Stojić — I build software from the kernel to the screen',
+  role: 'Computer Science Student',
+  title: 'Vidan Stojić — Android and backend development',
   description:
-    'Software engineering student in Belgrade, one exam away from graduating. Android apps, backend services, compilers and OS kernels.',
+    'Final-year Computer Science student at RAF in Belgrade. Selected work in Android development, backend engineering, parallel algorithms and operating systems.',
   location: 'Belgrade, Serbia',
-  availability: 'Open to graduate and junior roles, and to interesting projects',
+  availability: 'Open to junior software engineering roles',
   github: 'https://github.com/vidanstojic',
   githubHandle: '@vidanstojic',
-  linkedin: 'https://www.linkedin.com/in/vidan-stoji%C4%87-57166032b/' as string | undefined,
-  linkedinHandle: 'in/vidan-stojić',
+  linkedin: 'https://www.linkedin.com/in/vidan-stojic/' as string | undefined,
+  linkedinHandle: 'in/vidan-stojic',
   /** Shown on the site and where contact-form messages are delivered. */
   email: 'vidan.stojic@gmail.com',
   /** Path under /public, e.g. '/vidan-stojic-cv.pdf'. Undefined: "CV on request". */

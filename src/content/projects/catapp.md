@@ -1,6 +1,6 @@
 ---
 title: CatApp
-summary: An Android app for browsing cat breeds, with search, breed details and a photo gallery, built on MVI.
+summary: "Developed an Android catalog that lets users search cat breeds and browse cached breed information offline."
 layer: mobile
 stack: [Kotlin, Jetpack Compose, Hilt, Room, DataStore, Coroutines]
 context: Mobile Application Development course, RAF
@@ -12,17 +12,10 @@ gallery:
     caption: "Unidirectional data flow. The UI reads only from Room; the network fills it once on first launch."
 ---
 
-## Problem and goal
+## Offline access
 
-A modern Android app built to current standards: a browsable catalogue of cat breeds with search, details and photos, plus a local user profile created on first launch.
+Loaded breed data from TheCatAPI into Room. Compose screens observe the database through a ViewModel, so a user can reopen a breed profile even without a connection.
 
-## Architecture and technical decisions
+## Navigation and profiles
 
-- **Model-View-Intent** for predictable, unidirectional state.
-- **Room** for cached breed data and **DataStore** for the local user profile.
-- **Hilt** for dependency injection and **Coroutines** for background work.
-
-## Challenges and how they were solved
-
-- **Lots of images.** Breed lists show previews, and every breed has its own photo gallery with a dedicated full-screen viewer.
-- **Onboarding without a backend.** The account is created locally on first launch and can be edited later from the profile screen.
+Implemented search, photo previews and a full-screen gallery. Used DataStore for the local profile and Kotlin coroutines for background work.

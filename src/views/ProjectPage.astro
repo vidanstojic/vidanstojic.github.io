@@ -3,13 +3,12 @@ import { render } from 'astro:content';
 import ProjectShell from '../layouts/ProjectShell.astro';
 import Gallery from '../components/Gallery.astro';
 import type { Project } from '../lib/projects';
-import { HTML_LANG, langFromPath } from '../i18n';
+import { HTML_LANG } from '../i18n';
 
 interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const lang = langFromPath(Astro.url.pathname);
 const { Content } = await render(project.entry);
 ---
 

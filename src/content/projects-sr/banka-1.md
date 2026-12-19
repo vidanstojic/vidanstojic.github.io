@@ -1,5 +1,5 @@
 ---
-summary: Mikroservisni backend za bankarski sistem — računi, kartice, krediti, transferi, menjačnica i trgovanje — koji je napravio studentski tim.
+summary: "U okviru studentskog tima učestvovao sam u razvoju Spring Boot servisa za upravljanje računima, plaćanja, menjačke poslove i trgovanje hartijama od vrednosti."
 team: Timski projekat
 context: Timski projekat, RAF
 gallery:
@@ -7,17 +7,10 @@ gallery:
     caption: "Servisi iza API gateway-a. Računi, kartice, prenosi, transakcije i krediti rade u jednom bankarskom servisu."
 ---
 
-## Problem i cilj
+## Bankarski servisi
 
-Modelovati backend banke: klijente i zaposlene, račune i kartice, kredite, transakcije i transfere, menjanje valuta, kao i naloge za trgovanje i akcije. Veliki tim je morao da radi paralelno, a da ne kvari servise jedni drugima.
+Zahteve smo preko API prolaza usmeravali odgovarajućim servisima. Bankarski servis objedinjuje račune, kartice, kredite i transfere. Podatke smo čuvali u PostgreSQL bazi, a poruke između servisa razmenjivali preko RabbitMQ-a.
 
-## Arhitektura i tehničke odluke
+## Timski razvoj
 
-- **Jedan servis po domenu** (računi, kartice, klijenti, zaposleni, krediti, transakcije, transferi, menjačnica, nalozi, akcije, obaveštenja, verifikacija) iza API gateway-a.
-- **PostgreSQL** za skladištenje i **RabbitMQ** za razmenu poruka između servisa.
-- **Zajednička infrastruktura jednom komandom.** Baza, broker i servisi za obaveštenja i korisnike pokreću se jednim Docker Compose fajlom.
-
-## Izazovi i kako su rešeni
-
-- **Doslednost velike baze koda.** Svaki `git push` pokreće četiri provere preko Git hook-ova i ponovo u GitHub Actions-u: testove za svaki servis, Checkstyle, proveru dokumentacije i validaciju OpenAPI specifikacije.
-- **Dokumentacija koja prati kod.** Svaki servis mora da ima README sa uputstvom za Docker Compose, promenljivim okruženja i primerima endpoint-a, kao i OpenAPI specifikaciju. Push bez njih se odbija.
+Pomoću Docker Compose-a pokretali smo zajedničke servise lokalno. Za svaki servis dokumentovali smo API i promenljive okruženja. Git hooks i GitHub Actions pokretali su testove i proveravali stil koda, dokumentaciju i OpenAPI specifikacije.

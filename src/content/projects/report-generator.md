@@ -1,6 +1,6 @@
 ---
 title: Report generator
-summary: A modular Kotlin library and CLI that turns database queries, CSV files or in-memory data into TXT, HTML, PDF or Markdown reports, with formats loaded as plugins.
+summary: "Built a Kotlin library and command-line tool that generate reports from SQL queries, CSV files or in-memory data."
 layer: data
 stack: [Kotlin, Gradle, SPI]
 context: Software Components course, RAF
@@ -12,17 +12,10 @@ gallery:
 order: 20
 ---
 
-## Problem and goal
+## Adding a format
 
-Generate structured reports from any tabular data, in several formats, without the core library knowing about any particular format.
+Defined a reporting interface and packaged each renderer as a Gradle module. Java’s Service Provider Interface discovers installed formats at runtime, so the CLI can list them without maintaining its own registry.
 
-## Architecture and technical decisions
+## Consistent calculations
 
-- **Plugin architecture.** A reporting API defines the contract; each output format is a separate Gradle module discovered at runtime through Java's Service Provider Interface.
-- **Formats.** Plain text with fixed-width columns, HTML and PDF with styling, and Markdown.
-- **Data sources.** SQL queries against a database, CSV files, and in-memory lists and maps.
-
-## Challenges and how they were solved
-
-- **Calculations shared by every format.** A separate component computes SUM, AVG, COUNT, MIN and MAX, columns derived from arithmetic between other columns, and conditional summaries, so no format reimplements them.
-- **Using it without writing code.** A CLI lists the available format plugins, connects to a database or reads a CSV, and builds a report from command-line options.
+Moved totals, averages, counts and derived columns into a shared component. Changing a report from Markdown to PDF preserves the same calculations.

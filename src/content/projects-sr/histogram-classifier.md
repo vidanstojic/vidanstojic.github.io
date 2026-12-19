@@ -1,6 +1,6 @@
 ---
 title: Klasifikator po histogramu boja
-summary: Klasifikator slika zasnovan na 3D histogramima boja i kosinusnoj sličnosti, napisan u strogo funkcionalnom stilu, bez petlji.
+summary: "Sa kolegom sam razvio klasifikator koji određuje kategoriju slike na osnovu raspodele RGB boja u skupu CIFAR-10."
 team: Tim od 2
 context: Predmet Paralelni algoritmi, RAF
 gallery:
@@ -8,16 +8,10 @@ gallery:
     caption: "Učenje pravi po jedan profil za svaku klasu, a klasifikacija bira najsličniji profil."
 ---
 
-## Problem i cilj
+## Formiranje profila klase
 
-Predvideti kategoriju slike samo na osnovu njenih boja, i to u strogo funkcionalnom stilu.
+Za svaku sliku iz skupa za obuku izračunali smo trodimenzionalni RGB histogram. Usrednjavanjem histograma dobili smo profil svake klase. Podesiv broj intervala određuje koliko fino klasifikator razlikuje nijanse.
 
-## Arhitektura i tehničke odluke
+## Klasifikacija novih slika
 
-- Pravi RGB histograme sa podesivim brojem korpi i usrednjava ih u profil za svaku klasu.
-- Nepoznatu sliku klasifikuje po kosinusnoj sličnosti između njenog histograma i profila svake klase.
-
-## Izazovi i kako su rešeni
-
-- **Petlje nisu dozvoljene.** Sve je napisano pomoću `map`, `filter`, `reduce`, lambdi i iteratora: bez eksplicitnih petlji i bez comprehension izraza, čak i za pomoćne funkcije kao što je dužina.
-- **Memorija kod velikih skupova slika.** Lenji iteratori obrađuju slike jednu po jednu umesto da ih sve učitaju odjednom.
+Kosinusnom sličnošću uporedili smo histogram nove slike sa profilima klasa i izabrali najsličniji. Pomoću iteratora i funkcija `map`, `filter` i `reduce` obrađujemo sliku po sliku bez eksplicitnih petlji.

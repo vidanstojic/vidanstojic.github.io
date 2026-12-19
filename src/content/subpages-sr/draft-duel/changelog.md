@@ -1,7 +1,7 @@
 ---
 title: Šta se menjalo i zašto
 tab: Dnevnik izmena
-summary: Izmene pravila, ispravke balansa i povratne informacije testera koje su oblikovale verziju u zatvorenom testiranju.
+summary: Na osnovu simulacija i komentara testera prilagodio sam pravila licitiranja, veličinu tima i težinu igre protiv botova.
 ---
 
 ## Pravila i balans (oktobar 2026)

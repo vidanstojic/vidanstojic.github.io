@@ -1,6 +1,6 @@
 ---
 title: Color histogram classifier
-summary: An image classifier based on 3D color histograms and cosine similarity, written in a strictly functional style with no loops.
+summary: "Built a Python classifier with a teammate to identify image categories from the distribution of RGB colors in CIFAR-10."
 layer: data
 stack: [Python, Functional programming]
 team: Team of 2
@@ -13,16 +13,10 @@ gallery:
     caption: "Training builds one profile per class; classifying picks the most similar profile."
 ---
 
-## Problem and goal
+## Building a class profile
 
-Predict the category of an image from its colors alone, and do it in a strictly functional style.
+Computed a three-dimensional RGB histogram for each training image and averaged the histograms within each class. We made the number of bins configurable to control how finely the classifier distinguishes colors.
 
-## Architecture and technical decisions
+## Classifying new images
 
-- Builds RGB histograms with configurable bin counts and averages them into a profile per class.
-- Classifies an unknown image by cosine similarity between its histogram and each class profile.
-
-## Challenges and how they were solved
-
-- **No loops allowed.** Everything is written with `map`, `filter`, `reduce`, lambdas and iterators: no explicit loops and no comprehensions, even for utilities such as length.
-- **Memory with large image sets.** Lazy iterators process images one at a time instead of loading them all.
+Compared each image with the class profiles using cosine similarity and selected the closest match. We combined lazy iterators with `map`, `filter` and `reduce` to evaluate the dataset one image at a time without explicit loops.

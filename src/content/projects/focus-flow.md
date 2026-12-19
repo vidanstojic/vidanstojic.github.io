@@ -1,6 +1,6 @@
 ---
 title: Focus Flow
-summary: An Android app that tracks screen time and enforces the limits you set — app limits, schedules, a Shorts/Reels blocker and a smart alarm.
+summary: "Built an Android app that tracks screen time, limits app use and blocks short videos on YouTube and Instagram."
 layer: mobile
 stack: [Kotlin, Jetpack Compose, Room, WorkManager, UsageStatsManager, AccessibilityService, JUnit]
 team: Solo
@@ -37,29 +37,16 @@ featured: true
 order: 1
 ---
 
-## Problem and goal
+## Measuring screen time
 
-Focus Flow goes beyond reporting screen time. It reads the system's usage events, rebuilds them into app sessions and enforces the rules the user sets: daily limits per app, schedules, session limits, a blocker for short-video feeds and a morning alarm that keeps distracting apps locked until the user is up.
+Reconstructed app sessions from `UsageStatsManager` events and stored hourly totals in Room. A session from 10:50 to 11:10 contributes ten minutes to each hour. The same calculation handles sessions that cross a sync boundary or a daylight saving time change.
 
-The goal was numbers that match reality to the minute, and blocking that can't be bypassed by switching apps quickly.
+Separated the rules engine from Android so I could test schedules, daily limits and session caps with JUnit. The foreground service reads the same totals as the charts and displays a blocking screen when a rule applies.
 
-## Architecture and technical decisions
+## Detecting short videos
 
-- **One source of truth for usage.** A single sync job turns raw `UsageStatsManager` events into sessions, splits them by hour and stores hourly rollups in Room. Every screen and the enforcement service read from those tables; nothing else writes usage.
-- **One source of truth for blocking.** `RulesEngine` is a plain Kotlin function with no Android dependencies. The rules the user edits in the UI are exactly the rules the foreground service evaluates.
-- **Logic separated from the platform.** Session reconstruction, hourly splitting, the rules and interval mode live in pure Kotlin packages covered by 131 JUnit tests. Android classes are thin adapters around them.
-- **Blocking.** A foreground service evaluates the rules and shows a full-screen overlay when a limit is hit. An `AccessibilityService` detects Shorts and Reels by player view IDs and their size on screen.
+YouTube displays the word “Shorts” even when the viewer is watching a regular video. I replaced text matching with a check for the player’s view ID and required the player to cover at least 60% of the screen.
 
-The full design is on the [Architecture](/projects/focus-flow/architecture/) page.
+Moved accessibility scans off the main thread and limited them to one every 750 ms while a relevant rule is active. I also integrated a smart alarm that keeps selected apps locked during the morning routine.
 
-## Challenges and how they were solved
-
-- **ANR errors.** The accessibility service traversed the whole view hierarchy recursively on the main thread. Scanning moved to a serial background dispatcher, is skipped when no rule needs it, and is throttled to once per 750 ms.
-- **Wrong numbers for past days.** Sessions that crossed a sync boundary lost their start, and a whole session was counted in the hour it began. A safe sync cursor and a DST-aware hourly splitter fixed both.
-- **The whole of YouTube counted as Shorts.** Detection matched the text "Shorts" in the bottom navigation tab. It now matches the player's view IDs and requires the player to cover at least 60% of the screen.
-
-Every fix is listed in the [Changelog](/projects/focus-flow/changelog/).
-
-## Privacy
-
-Everything stays on the device: no account, no analytics, no ads and no internet permission. Details are in the [Privacy policy](/projects/focus-flow/privacy/).
+[Architecture](/projects/focus-flow/architecture/) · [Changelog](/projects/focus-flow/changelog/) · [Privacy](/projects/focus-flow/privacy/)

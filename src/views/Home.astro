@@ -46,7 +46,10 @@ const words = headline.split(' ');
           }
         </h1>
         <p class="hs7-body">{T.home.intro}</p>
-        <a class="hs7-cta" href="#work">{T.home.cta}</a>
+        <div class="hero-actions">
+          <a class="hs7-cta" href="#work">{T.home.cta}</a>
+          <button type="button" class="hs7-cta" data-cv-open>{T.about.downloadCv}</button>
+        </div>
       </div>
     </section>
 
@@ -93,3 +96,17 @@ const words = headline.split(' ');
     </section>
   </main>
 </Base>
+
+<style>
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: clamp(26px, 3.4cqi, 40px);
+  }
+  .hero-actions .hs7-cta { margin: 0; cursor: pointer; }
+  @media (max-width: 400px) {
+    .hero-actions .hs7-cta { padding-inline: 12px; letter-spacing: .1em; }
+  }
+</style>

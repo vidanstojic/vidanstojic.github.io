@@ -1,6 +1,6 @@
 ---
 title: Slang kompajler i VM
-summary: Mali statički tipiziran jezik sa celim lancem obrade — ANTLR parser, AST, provera tipova, generator bajtkoda i virtuelna mašina zasnovana na steku.
+summary: "Sa kolegom sam u Javi razvio kompajler i virtuelnu mašinu zasnovanu na steku za izvršavanje programa napisanih u jeziku Slang."
 team: Tim od 2
 context: Predmet Programski prevodioci, RAF
 gallery:
@@ -8,22 +8,10 @@ gallery:
     caption: Svaka faza, od izvornog koda do virtuelne mašine.
 ---
 
-## Problem i cilj
+## Od izvornog koda do bajtkoda
 
-Osmisliti mali jezik i napisati sve što je potrebno da se pokrene, od gramatike do virtuelne mašine koja izvršava generisani bajtkod.
+Gramatiku smo definisali u ANTLR-u i stablo parsiranja preveli u apstraktno sintaksno stablo. Pre generisanja bajtkoda za svaku funkciju proverili smo tipove u deklaracijama, izrazima i pozivima funkcija.
 
-Jezik je statički tipiziran i ima cele brojeve, logičke vrednosti i nizove; dodelu, aritmetičke, relacione i logičke operatore sa skraćenim izračunavanjem; `if`/`else`, dve vrste petlji; i funkcije sa tipiziranim parametrima i povratnim tipom.
+## Izvršavanje
 
-## Arhitektura i tehničke odluke
-
-1. **Parsiranje** pomoću ANTLR gramatike.
-2. **Pravljenje AST-a.** Konverter prolazi kroz ANTLR-ovo konkretno sintaksno stablo i pravi naš tipizirani AST, tako da kasnije faze ne zavise od generisanih klasa.
-3. **Provera tipova** deklaracija, izraza i poziva funkcija pre nego što se išta pokrene.
-4. **Generisanje koda** iz AST-a u bajtkod, jedan kontejner po funkciji.
-5. **VM zasnovana na steku** koja izvršava bajtkod.
-
-## Izazovi i kako su rešeni
-
-- **Funkcije kao vrednosti.** Funkcije se stavljaju na stek kao i svaka druga vrednost i pozivaju se sa brojem argumenata, pa VM-u ne treba poseban slučaj za pozive.
-- **Promenljive iz spoljnih opsega.** Generator koda beleži da li je svaka uhvaćena promenljiva lokalna ili upvalue spoljne funkcije, a VM razrešava upvalue vrednosti tokom izvršavanja.
-- **Skraćeno izračunavanje.** `||` i `&&` moraju da preskoče desnu stranu kad leva već odlučuje rezultat, što generisani bajtkod rešava uslovnim skokovima.
+Pozive funkcija realizovali smo preko steka i omogućili pristup promenljivama iz spoljašnjih opsega. Za logičke izraze generisali smo uslovne skokove koji preskaču drugi operand kada prvi već određuje rezultat.

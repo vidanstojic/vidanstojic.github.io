@@ -1,9 +1,9 @@
 ---
 title: RAF Cloud
-summary: A full-stack simulation of a cloud platform for provisioning, controlling and scheduling virtual machines, with a hand-built security layer.
+summary: "Developed a full-stack platform for managing simulated virtual machines with Angular, Kotlin and Spring Boot."
 layer: services
 stack: [Kotlin, Spring Boot, Angular, WebSocket, JWT, AOP]
-context: Web programming course, RAF
+context: Advanced Web Programming course, RAF
 repo: https://github.com/vidanstojic/RAF-Cloud
 gallery:
   - src: ../../assets/projects/raf-cloud-architecture.svg
@@ -13,19 +13,16 @@ featured: true
 order: 2
 ---
 
-## Problem and goal
+## Asynchronous operations
 
-Users create, start, stop, restart and destroy virtual machines from a web interface. Every action is governed by fine-grained permissions, and operations that take time report back in real time instead of making the user refresh.
+Starting or restarting a machine takes at least ten seconds in the simulation. I moved these operations to background jobs so the REST API can acknowledge a request immediately. The server sends the new state to Angular over a WebSocket when the operation finishes.
 
-## Architecture and technical decisions
+Added a scheduler for start, stop and restart requests. If a machine cannot perform a scheduled operation, the error log records the machine, action, time and reason.
 
-- **Custom security instead of Spring Security.** Authentication and authorization are implemented with JWT, reflection and aspect-oriented programming, so every permission check is explicit and visible in the code.
-- **Granular role-based access control.** Create, read, update and delete are separate permissions for both users and machines. The Angular client hides or disables actions the current user cannot perform.
-- **Non-blocking machine operations.** Start, stop and restart return a 2xx response immediately; the operation runs in the background (10+ seconds, simulated).
-- **Soft delete.** Destroying a machine marks it inactive instead of deleting the row.
+## Access control
 
-## Challenges and how they were solved
+Implemented JWT authentication and permission checks using Spring AOP and reflection. The dashboard exposes actions based on the user’s permissions, and the API checks each request independently.
 
-- **Long operations without a frozen UI.** The server answers at once and pushes the new machine status over a WebSocket when the background work completes.
-- **Operations in the future.** Users schedule start, stop or restart for a given time. A background service runs them and records failures in an error log the user can browse.
-- **Finding the right machine.** Search filters active machines by name, status and creation date range.
+Added filters for name, status and creation date. Deactivating a machine preserves its record and prevents further operations.
+
+[Architecture](/projects/raf-cloud/architecture/) · [Changelog](/projects/raf-cloud/changelog/) · [Privacy](/projects/raf-cloud/privacy/)

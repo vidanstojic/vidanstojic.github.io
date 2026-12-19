@@ -1,7 +1,7 @@
 ---
 title: Arhitektura aplikacije
 tab: Arhitektura
-summary: Kako jedan Kotlin kod pokreće partiju na Androidu i iOS-u, zašto su pravila čista funkcija i kako nastaju paketi karata.
+summary: Pravila partije odvojio sam od tajmera i sistemskih servisa kako bi Android, iOS i testovi koristili istu Kotlin implementaciju.
 ---
 
 ## Tri pravila dizajna

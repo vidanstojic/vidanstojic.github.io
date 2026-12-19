@@ -1,22 +1,16 @@
 ---
 title: Baza za međuplanetarno preseljenje
-summary: Java desktop aplikacija nad SQL bazom za planiranje preseljenja na nastanjive planete — filteri nastanjivosti, smeštaj i rezervacije prevoza.
+summary: "Projektovao sam MySQL bazu i Java aplikaciju za zamišljeni servis preko kog korisnici biraju planetu, kupuju smeštaj i rezervišu prevoz."
 context: Predmet Baze podataka, RAF
 gallery:
   - alt: "Šema baze sa planetama, misijama, stambenim objektima, putovanjima, stanovnicima, registrovanim korisnicima, kupljenim objektima i kartama"
     caption: "Šema baze. Planete i registrovani korisnici su dva čvora na koja se sve ostalo oslanja."
 ---
 
-## Problem i cilj
+## Izbor odredišta
 
-Relaciona baza i desktop interfejs za izmišljeni servis koji ljude seli sa Zemlje na nastanjive planete i mesece.
+Napisao sam parametrizovane SQL upite za filtriranje planeta i satelita po temperaturi, gravitaciji, atmosferi i bezbednosti. Java klijent prosleđuje izabrane vrednosti pomoću JDBC objekata tipa `PreparedStatement`.
 
-## Arhitektura i tehničke odluke
+## Rezervacije i kupovine
 
-- Čist SQL preko JDBC `PreparedStatement`-a, bez ORM-a.
-- Interfejs sa formama za unos podataka, filtriranje i transakcije.
-
-## Izazovi i kako su rešeni
-
-- **Odluka gde ljudi mogu da žive.** Upiti filtriraju planete i mesece po udaljenosti orbite, rotaciji, temperaturi, atmosferi, gravitaciji i bezbednosnoj istoriji.
-- **Trgovina nad podacima.** Korisnici kupuju stambeni prostor i rezervišu polaske sa Zemlje, a kontrolna tabla prati njihove transakcije.
+Povezao sam registrovane korisnike sa kupljenim stambenim prostorom i kartama za polazak. Na jednom ekranu korisnik može da pregleda obe vrste transakcija.

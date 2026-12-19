@@ -1,7 +1,7 @@
 ---
 title: Arhitektura sistema
 tab: Arhitektura
-summary: Kako podaci o korišćenju putuju od Android događaja do grafikona i ekrana za blokadu, i zašto osnovna logika nema Android zavisnosti.
+summary: Iz Android događaja rekonstruisao sam sesije i povezao grafikone i pravila blokiranja sa istim podacima.
 ---
 
 ## Tri pravila kojih se dizajn drži

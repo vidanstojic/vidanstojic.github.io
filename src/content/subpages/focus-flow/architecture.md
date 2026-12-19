@@ -1,7 +1,7 @@
 ---
 title: System architecture
 tab: Architecture
-summary: How usage data flows from Android events to the charts and the block screen, and why the core logic has no Android dependencies.
+summary: Reconstructed usage sessions from Android events and shared hourly totals between charts and blocking rules.
 order: 1
 ---
 

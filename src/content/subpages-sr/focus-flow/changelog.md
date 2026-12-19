@@ -1,7 +1,7 @@
 ---
 title: Pronađeni i ispravljeni bagovi
 tab: Dnevnik izmena
-summary: Bagovi koji su oblikovali sadašnji dizajn, šta je izazvalo svaki od njih i kako je ispravljen.
+summary: Pronašao sam uzroke grešaka u trajanju sesija i prepoznavanju snimaka i proverio ispravke.
 ---
 
 ## Refaktorisanje mehanizma

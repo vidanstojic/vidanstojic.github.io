@@ -1,7 +1,7 @@
 ---
 title: Six bots, six styles
 tab: Bots
-summary: How the bots guess hidden ratings, decide what a card is worth and plan the rest of the match, and how they were balanced.
+summary: Developed six bidding strategies and compared their win rates by theme and rule set.
 order: 2
 ---
 

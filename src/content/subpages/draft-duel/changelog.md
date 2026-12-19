@@ -1,7 +1,7 @@
 ---
 title: What changed and why
 tab: Changelog
-summary: The rule changes, balance fixes and tester feedback that shaped the version now in closed testing.
+summary: Adjusted bidding rules, team size and bot difficulty after simulations and tester feedback.
 order: 3
 ---
 

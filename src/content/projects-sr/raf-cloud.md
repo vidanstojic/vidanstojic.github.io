@@ -1,24 +1,21 @@
 ---
-summary: Full-stack simulacija cloud platforme za kreiranje, upravljanje i zakazivanje virtuelnih mašina, sa ručno napravljenim slojem bezbednosti.
-context: Predmet Veb programiranje, RAF
+summary: "Razvio sam platformu za upravljanje simuliranim virtuelnim mašinama koristeći Angular, Kotlin i Spring Boot."
+context: Predmet Napredno veb programiranje, RAF
 gallery:
   - alt: Angular klijent poziva Spring Boot server sa JWT i AOP bezbednošću, RBAC-om, servisom za mašine, planerom i WebSocket kanalom nazad ka klijentu
     caption: Zahtevi prolaze kroz sopstveni JWT i AOP sloj; završene operacije se šalju nazad preko WebSocket-a.
 ---
 
-## Problem i cilj
+## Asinhrone operacije
 
-Korisnici iz veb interfejsa prave, pokreću, zaustavljaju, restartuju i uništavaju virtuelne mašine. Svaka akcija zavisi od detaljnih dozvola, a operacije koje traju javljaju rezultat u realnom vremenu, umesto da korisnik osvežava stranicu.
+Pokretanje ili restartovanje mašine u simulaciji traje najmanje deset sekundi. Izvršavanje sam prebacio u pozadinu kako bi REST API odmah potvrdio prijem zahteva. Po završetku operacije server šalje novo stanje Angular klijentu preko WebSocket veze.
 
-## Arhitektura i tehničke odluke
+Omogućio sam zakazivanje pokretanja, gašenja i restartovanja. Ako mašina u zakazanom terminu ne može da izvrši operaciju, u dnevnik se upisuju identifikator mašine, operacija, vreme i razlog greške.
 
-- **Sopstvena bezbednost umesto Spring Security-ja.** Autentifikacija i autorizacija su napravljene pomoću JWT-a, refleksije i aspektno orijentisanog programiranja, pa je svaka provera dozvola eksplicitna i vidljiva u kodu.
-- **Detaljna kontrola pristupa po ulogama.** Kreiranje, čitanje, izmena i brisanje su posebne dozvole i za korisnike i za mašine. Angular klijent sakriva ili onemogućava akcije koje trenutni korisnik ne sme da izvrši.
-- **Neblokirajuće operacije nad mašinama.** Pokretanje, zaustavljanje i restart odmah vraćaju 2xx odgovor; operacija se izvršava u pozadini (10+ sekundi, simulirano).
-- **Meko brisanje.** Uništavanje mašine je označava kao neaktivnu umesto da briše red iz baze.
+## Kontrola pristupa
 
-## Izazovi i kako su rešeni
+Za autentifikaciju sam koristio JWT, a za proveru dozvola Spring AOP i refleksiju. Interfejs prikazuje dostupne akcije prema dozvolama korisnika. Server proverava svaki zahtev i kada stigne direktno do API-ja.
 
-- **Duge operacije bez zamrznutog interfejsa.** Server odmah odgovara i šalje novi status mašine preko WebSocket-a kad se posao u pozadini završi.
-- **Operacije u budućnosti.** Korisnici zakazuju pokretanje, zaustavljanje ili restart za određeno vreme. Pozadinski servis ih izvršava i beleži neuspehe u dnevnik grešaka koji korisnik može da pregleda.
-- **Pronalaženje prave mašine.** Pretraga filtrira aktivne mašine po imenu, statusu i periodu kreiranja.
+Dodao sam pretragu po nazivu, statusu i datumu kreiranja. Deaktivacijom mašine zadržava se zapis u bazi i sprečava dalje izvršavanje operacija.
+
+[Arhitektura](/sr/projects/raf-cloud/architecture/) · [Dnevnik izmena](/sr/projects/raf-cloud/changelog/) · [Privatnost](/sr/projects/raf-cloud/privacy/)

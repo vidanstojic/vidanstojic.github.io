@@ -1,5 +1,5 @@
 ---
-summary: Java desktop editor za UML dijagrame klasa i mape uma, zasnovan na MVC-u i klasičnim projektnim obrascima.
+summary: "Sa kolegom sam u Javi razvio desktop aplikaciju za izradu UML dijagrama klasa i mapa uma u okviru istog projekta."
 team: Tim od 2
 context: Predmet Dizajn softvera, RAF
 gallery:
@@ -7,17 +7,10 @@ gallery:
     caption: "Osnovne klase: Composite za stablo projekta, State za alate na platnu, Command za undo i redo."
 ---
 
-## Problem i cilj
+## Uređivanje dijagrama
 
-Desktop editor za UML dijagrame klasa i mape uma, gde je glavni zahtev bio da se projektni obrasci primene kako treba, a ne samo da program radi.
+Svaku izmenu predstavili smo komandom koja može da poništi sopstveni efekat. Pomoću obrasca State razdvojili smo ponašanje alata za izbor, crtanje i pomeranje na istom platnu.
 
-## Arhitektura i tehničke odluke
+## Organizacija projekta
 
-- **MVC** odvaja model dijagrama od prikaza i kontrolera.
-- **Command** za undo i redo, **State** za selektovanje, crtanje i pomeranje, **Composite** za ugnežđene elemente, **Observer** za usklađivanje prikaza, **Factory Method** za elemente dijagrama i **Singleton** za stanje aplikacije.
-
-## Izazovi i kako su rešeni
-
-- **Undo i redo za svaku akciju.** Svaka izmena je command objekat koji zna kako da se poništi.
-- **Mnogo režima rada na jednom platnu.** Svaki režim je state objekat, pa dodavanje novog alata ne dira ostale.
-- **Čuvanje rada.** Dijagrami se uvoze i izvoze kao UML fajlovi ili slike, a više dijagrama može se grupisati u jedan projekat.
+Dijagrame smo grupisali u stablo pomoću obrasca Composite, a prikaze usklađivali pomoću obrasca Observer. Omogućili smo čuvanje UML datoteka i izvoz dijagrama u obliku slike.

@@ -1,7 +1,7 @@
 ---
 title: App architecture
 tab: Architecture
-summary: How one Kotlin codebase runs the match on Android and iOS, why the rules are a pure function, and how card packs are built.
+summary: Separated match rules from timers and platform services so Android, iOS and automated tests share one Kotlin implementation.
 order: 1
 ---
 

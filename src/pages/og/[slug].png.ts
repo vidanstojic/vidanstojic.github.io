@@ -30,8 +30,8 @@ export const getStaticPaths = (async () => {
   const projects = await getCollection('projects');
   const site: Card = {
     eyebrow: `${SITE.role} · ${SITE.location}`.toUpperCase(),
-    title: 'I build software from the kernel to the screen.',
-    text: 'Android apps, backend services, a compiler and an operating system kernel.',
+    title: 'I build Android apps and backend services.',
+    text: 'Selected projects in mobile development, web services and systems programming.',
   };
   return [
     { params: { slug: 'site' }, props: site },

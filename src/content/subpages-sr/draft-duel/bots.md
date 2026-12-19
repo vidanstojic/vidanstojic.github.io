@@ -1,7 +1,7 @@
 ---
 title: Šest botova, šest stilova
 tab: Botovi
-summary: Kako botovi pogađaju skrivene ocene, odlučuju koliko karta vredi i planiraju ostatak partije, i kako su izbalansirani.
+summary: Razvio sam šest strategija licitiranja i uporedio procenat pobeda prema temi i pravilima igre.
 ---
 
 ## Licitiranje na osnovu procene
